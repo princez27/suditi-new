@@ -1,0 +1,160 @@
+/* Global reset-ish styles for Suditi clone */
+.App {
+  min-height: 100vh;
+  background: #FAFAF7;
+  color: #14100B;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Typography */
+.font-serif { font-family: 'Poppins', sans-serif; font-weight: 500; letter-spacing: -0.015em; }
+.font-display { font-family: 'Poppins', sans-serif; font-weight: 500; letter-spacing: -0.03em; }
+.font-mono-soft { font-family: 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.04em; }
+
+/* Utility: eyebrow labels (small caps) */
+.eyebrow {
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #7A6F62;
+  font-weight: 500;
+}
+
+/* Smooth fade-up reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s cubic-bezier(0.22,1,0.36,1), transform 1s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Marquee */
+@keyframes marquee-x {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-x 38s linear infinite;
+}
+
+/* Hero organic blob morph animation */
+@keyframes blob-morph {
+  0%, 100% { border-radius: 62% 38% 46% 54% / 52% 48% 52% 48%; }
+  33% { border-radius: 42% 58% 60% 40% / 48% 62% 38% 52%; }
+  66% { border-radius: 58% 42% 38% 62% / 62% 44% 56% 38%; }
+}
+.blob {
+  animation: blob-morph 14s ease-in-out infinite;
+}
+
+/* Link underline animation */
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 2px;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right center;
+  transform: scaleX(1);
+  transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
+}
+.link-underline:hover::after {
+  transform-origin: left center;
+  transform: scaleX(1);
+}
+.link-underline .arrow {
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+}
+.link-underline:hover .arrow {
+  transform: translateX(6px);
+}
+
+/* Business card hover effect */
+.biz-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
+}
+.biz-card .biz-image {
+  transition: transform 1.2s cubic-bezier(0.22,1,0.36,1), filter 0.6s ease;
+  transform: scale(1.02);
+}
+.biz-card:hover .biz-image {
+  transform: scale(1.08);
+  filter: brightness(0.92) saturate(1.05);
+}
+.biz-card .biz-overlay {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22,1,0.36,1);
+}
+.biz-card:hover .biz-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tick track under hero */
+.tick-track {
+  background-image: linear-gradient(to right, rgba(20,16,11,0.2) 1px, transparent 1px);
+  background-size: 48px 100%;
+  background-repeat: repeat-x;
+  background-position: left center;
+}
+
+/* Scroll cue */
+@keyframes cue-dot {
+  0% { transform: translateY(-8px); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(14px); opacity: 0; }
+}
+.scroll-cue-dot { animation: cue-dot 1.8s ease-in-out infinite; }
+
+/* Ribbon strip shapes */
+.ribbon {
+  mix-blend-mode: multiply;
+  filter: blur(0.4px);
+}
+
+/* Number strip animation for financials */
+@keyframes num-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.num-in { animation: num-in 0.9s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* Hide scroll bars for horizontal strips */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+
+/* Soft gradient line dividers */
+.hairline {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(20,16,11,0.18), transparent);
+}
+
+/* Card shadow */
+.card-soft {
+  box-shadow: 0 1px 0 rgba(20,16,11,0.06), 0 20px 40px -28px rgba(20,16,11,0.22);
+}
+
+/* Light-to-dark text selection */
+::selection {
+  background: #14100B;
+  color: #FAFAF7;
+}
